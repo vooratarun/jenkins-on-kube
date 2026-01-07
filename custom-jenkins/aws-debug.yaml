@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: aws-debug
+  namespace: jenkins
+spec:
+  serviceAccountName: jenkins
+  containers:
+    - name: aws
+      image: public.ecr.aws/aws-cli/aws-cli:latest
+      command: ["sh"]
+      tty: true
+      stdin: true
+  restartPolicy: Never
